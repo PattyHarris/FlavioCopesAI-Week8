@@ -7,14 +7,19 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
+    "server:dev": "node --env-file=.env server/index.mjs",
+    "server:start": "node server/index.mjs",
     "upload:images": "node --env-file=.env scripts/upload-product-images.mjs",
     "generate:product-sql": "node scripts/generate-product-sql.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.8",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.1"
+    "react-router-dom": "^6.30.1",
+    "stripe": "^18.1.1"
   },
   "devDependencies": {
     "@tailwindcss/typography": "^0.5.16",

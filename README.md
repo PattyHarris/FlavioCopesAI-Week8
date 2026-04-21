@@ -30,17 +30,35 @@ Add these to your local `.env` and to your Render static site:
 VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...
 VITE_ADMIN_EMAIL=you@example.com
+VITE_API_BASE_URL=http://localhost:8787
 ```
 
 Do not expose server-only secrets like `SUPABASE_SERVICE_ROLE_KEY` or `RESEND_API_KEY` in the frontend.
 
+## Backend Environment Variables
+
+Add these to your local `.env` and to your Render API service:
+
+```bash
+FRONTEND_URL=https://for-a-good-time-frontend.onrender.com
+ALLOWED_ORIGINS=http://localhost:5173,https://for-a-good-time-frontend.onrender.com
+STRIPE_SECRET_KEY=...
+STRIPE_WEBHOOK_SECRET=...
+STRIPE_CURRENCY=usd
+SUPABASE_URL=...
+SUPABASE_SERVICE_ROLE_KEY=...
+```
+
 ## Render Deployment
 
-This project should be deployed to Render as a static site, not a web service.
+This project now deploys as two Render services:
+
+- a static frontend for the Vite app
+- a Node web service for Stripe checkout and webhooks
 
 ### Why
 
-The app builds to static assets in `dist/` and does not currently run a backend server process in this repo.
+The app still builds to static assets in `dist/`, but Stripe Checkout and webhook fulfillment require a trusted server with Stripe and Supabase service-role secrets.
 
 ### Using `render.yaml`
 
@@ -59,31 +77,50 @@ Render uses this file through the Blueprint flow:
    - `VITE_SUPABASE_URL`
    - `VITE_SUPABASE_ANON_KEY`
    - `VITE_ADMIN_EMAIL`
+   - `VITE_API_BASE_URL`
+   - `FRONTEND_URL`
+   - `ALLOWED_ORIGINS`
+   - `STRIPE_SECRET_KEY`
+   - `STRIPE_WEBHOOK_SECRET`
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY`
 7. Deploy the Blueprint
 
 ### What the Blueprint Configures
 
-- Static site runtime
-- Build command: `npm install && npm run build`
-- Publish directory: `dist`
+- Static frontend runtime
+- Frontend build command: `npm install && npm run build`
+- Frontend publish directory: `dist`
 - SPA rewrite: `/*` -> `/index.html`
+- API web service runtime
+- API start command: `npm run server:start`
 
 That rewrite is required for React Router routes like `/products/:handle`.
 
-### Existing Web Service
+### Stripe Setup Flow
 
-Yes, once the static site is working correctly, it is reasonable to remove the existing Render web service.
+1. Add your Stripe test keys to the API service
+2. Deploy the API service
+3. Set `VITE_API_BASE_URL` on the frontend to the API service URL
+4. In Stripe, create a webhook endpoint pointing to:
+   - `https://YOUR_API_SERVICE.onrender.com/api/stripe/webhook`
+5. Subscribe that webhook to `checkout.session.completed`
+6. Copy the webhook signing secret into `STRIPE_WEBHOOK_SECRET`
+7. Redeploy the API service
 
-Recommended order:
+### Local Development
 
-1. Deploy the static site with the Blueprint
-2. Confirm the site loads correctly
-3. Confirm client-side routes work after refresh
-4. Confirm Supabase env vars are set and the catalog loads
-5. Confirm `/account` and `/admin` behave as expected
-6. Remove the old Render web service if it is no longer needed
+Run the frontend:
 
-Keep the old web service only if you still need it for something separate, such as a future backend API or Stripe webhook handler.
+```bash
+npm run dev
+```
+
+Run the Stripe/Supabase API:
+
+```bash
+npm run server:dev
+```
 
 ## Supabase SQL Order
 

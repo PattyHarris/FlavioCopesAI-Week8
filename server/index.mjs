@@ -1,0 +1,417 @@
+import crypto from "node:crypto";
+import express from "express";
+import cors from "cors";
+import Stripe from "stripe";
+import { createClient } from "@supabase/supabase-js";
+
+const {
+  STRIPE_SECRET_KEY,
+  STRIPE_WEBHOOK_SECRET,
+  STRIPE_CURRENCY = "usd",
+  SUPABASE_URL,
+  SUPABASE_SERVICE_ROLE_KEY,
+  FRONTEND_URL,
+  ALLOWED_ORIGINS,
+  PORT = "8787",
+} = process.env;
+
+const requiredEnv = {
+  STRIPE_SECRET_KEY,
+  SUPABASE_URL,
+  SUPABASE_SERVICE_ROLE_KEY,
+  FRONTEND_URL,
+};
+
+for (const [key, value] of Object.entries(requiredEnv)) {
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${key}`);
+  }
+}
+
+const stripe = new Stripe(STRIPE_SECRET_KEY);
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
+  auth: {
+    autoRefreshToken: false,
+    persistSession: false,
+  },
+});
+
+const app = express();
+
+function buildAllowedOrigins() {
+  const origins = new Set(["http://localhost:5173", FRONTEND_URL]);
+  for (const value of (ALLOWED_ORIGINS ?? "").split(",")) {
+    const trimmed = value.trim();
+    if (trimmed) {
+      origins.add(trimmed);
+    }
+  }
+  return origins;
+}
+
+const allowedOrigins = buildAllowedOrigins();
+
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) {
+        callback(null, true);
+        return;
+      }
+
+      callback(new Error("Origin not allowed by CORS"));
+    },
+  }),
+);
+
+app.get("/health", (_request, response) => {
+  response.json({ ok: true });
+});
+
+app.post(
+  "/api/stripe/webhook",
+  express.raw({ type: "application/json" }),
+  async (request, response) => {
+    if (!STRIPE_WEBHOOK_SECRET) {
+      response.status(500).json({ error: "Missing STRIPE_WEBHOOK_SECRET." });
+      return;
+    }
+
+    const signature = request.headers["stripe-signature"];
+    if (!signature) {
+      response.status(400).json({ error: "Missing Stripe signature." });
+      return;
+    }
+
+    let event;
+    try {
+      event = stripe.webhooks.constructEvent(
+        request.body,
+        signature,
+        STRIPE_WEBHOOK_SECRET,
+      );
+    } catch (error) {
+      response.status(400).json({
+        error: error instanceof Error ? error.message : "Invalid webhook signature.",
+      });
+      return;
+    }
+
+    try {
+      if (event.type === "checkout.session.completed") {
+        await finalizeOrder(event.data.object);
+      }
+
+      response.json({ received: true });
+    } catch (error) {
+      console.error("Stripe webhook handling failed", error);
+      response.status(500).json({
+        error: error instanceof Error ? error.message : "Webhook processing failed.",
+      });
+    }
+  },
+);
+
+app.use(express.json());
+
+app.post("/api/checkout/session", async (request, response) => {
+  try {
+    const body = parseCheckoutRequest(request.body);
+    const authenticatedUser = await getAuthenticatedUser(request);
+    const cartProducts = await fetchCartProducts(body.items);
+    const frontendUrl = resolveFrontendUrl(request);
+
+    if (cartProducts.length === 0) {
+      response.status(400).json({ error: "Your cart is empty." });
+      return;
+    }
+
+    const subtotalCents = cartProducts.reduce(
+      (sum, entry) => sum + entry.product.price_cents * entry.quantity,
+      0,
+    );
+    const orderNumber = createOrderNumber();
+    const email = authenticatedUser?.email ?? body.email ?? "guest@example.com";
+
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      success_url: `${frontendUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}&clearCart=1`,
+      cancel_url: `${frontendUrl}/checkout`,
+      billing_address_collection: "required",
+      shipping_address_collection: {
+        allowed_countries: ["US"],
+      },
+      allow_promotion_codes: true,
+      phone_number_collection: {
+        enabled: true,
+      },
+      customer_email: email === "guest@example.com" ? undefined : email,
+      client_reference_id: authenticatedUser?.id ?? orderNumber,
+      metadata: {
+        order_number: orderNumber,
+        user_id: authenticatedUser?.id ?? "",
+      },
+      line_items: cartProducts.map(({ product, quantity, imageUrl }) => ({
+        quantity,
+        price_data: {
+          currency: product.currency.toLowerCase(),
+          unit_amount: product.price_cents,
+          product_data: {
+            name: product.name,
+            description: product.short_description ?? undefined,
+            images: imageUrl ? [imageUrl] : undefined,
+            metadata: {
+              product_id: product.id,
+              product_slug: product.slug,
+            },
+          },
+        },
+      })),
+    });
+
+    await insertPendingOrder({
+      orderNumber,
+      sessionId: session.id,
+      userId: authenticatedUser?.id ?? null,
+      email,
+      subtotalCents,
+      currency: cartProducts[0]?.product.currency?.toUpperCase() ?? STRIPE_CURRENCY.toUpperCase(),
+      items: cartProducts.map(({ product, quantity }) => ({
+        productId: product.id,
+        productName: product.name,
+        productSlug: product.slug,
+        unitPriceCents: product.price_cents,
+        quantity,
+        lineTotalCents: product.price_cents * quantity,
+      })),
+    });
+
+    response.json({ url: session.url });
+  } catch (error) {
+    console.error("Checkout session creation failed", error);
+    response.status(400).json({
+      error: error instanceof Error ? error.message : "Unable to start checkout.",
+    });
+  }
+});
+
+app.get("/api/checkout/session/:sessionId", async (request, response) => {
+  const { sessionId } = request.params;
+
+  const { data, error } = await supabase
+    .from("orders")
+    .select(
+      "id, order_number, email, status, currency, subtotal_cents, shipping_cents, tax_cents, total_cents, customer_name, created_at",
+    )
+    .eq("stripe_checkout_session_id", sessionId)
+    .maybeSingle();
+
+  if (error) {
+    response.status(500).json({ error: error.message });
+    return;
+  }
+
+  if (!data) {
+    response.status(404).json({ error: "Order not found yet." });
+    return;
+  }
+
+  response.json({
+    orderNumber: data.order_number,
+    email: data.email,
+    status: data.status,
+    currency: data.currency,
+    subtotalCents: data.subtotal_cents,
+    shippingCents: data.shipping_cents,
+    taxCents: data.tax_cents,
+    totalCents: data.total_cents,
+    customerName: data.customer_name,
+    createdAt: data.created_at,
+  });
+});
+
+app.listen(Number(PORT), () => {
+  console.log(`Stripe server listening on port ${PORT}`);
+});
+
+function parseCheckoutRequest(body) {
+  const items = Array.isArray(body?.items) ? body.items : [];
+  const normalizedItems = items
+    .map((item) => ({
+      productId:
+        typeof item?.productId === "string" ? item.productId : "",
+      quantity:
+        typeof item?.quantity === "number" && Number.isFinite(item.quantity)
+          ? Math.max(1, Math.floor(item.quantity))
+          : 1,
+    }))
+    .filter((item) => item.productId);
+
+  if (normalizedItems.length === 0) {
+    throw new Error("Add at least one item before checking out.");
+  }
+
+  return {
+    email: typeof body?.email === "string" ? body.email : null,
+    items: normalizedItems,
+  };
+}
+
+async function getAuthenticatedUser(request) {
+  const authorization = request.headers.authorization;
+  if (!authorization?.startsWith("Bearer ")) {
+    return null;
+  }
+
+  const token = authorization.slice("Bearer ".length);
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error) {
+    throw new Error("Unable to verify the signed-in customer.");
+  }
+
+  return data.user ?? null;
+}
+
+async function fetchCartProducts(items) {
+  const productIds = items.map((item) => item.productId);
+  const [productsResult, imagesResult] = await Promise.all([
+    supabase
+      .from("products")
+      .select("id, slug, name, short_description, price_cents, currency, inventory_count, status")
+      .in("id", productIds),
+    supabase
+      .from("product_images")
+      .select("product_id, public_url, is_primary, position")
+      .in("product_id", productIds)
+      .order("is_primary", { ascending: false })
+      .order("position", { ascending: true }),
+  ]);
+
+  if (productsResult.error) {
+    throw new Error(productsResult.error.message);
+  }
+
+  if (imagesResult.error) {
+    throw new Error(imagesResult.error.message);
+  }
+
+  const imagesByProductId = new Map();
+  for (const row of imagesResult.data ?? []) {
+    if (!imagesByProductId.has(row.product_id)) {
+      imagesByProductId.set(row.product_id, row.public_url ?? null);
+    }
+  }
+
+  const productsById = new Map((productsResult.data ?? []).map((row) => [row.id, row]));
+
+  return items.map((item) => {
+    const product = productsById.get(item.productId);
+    if (!product) {
+      throw new Error("One of the selected products is no longer available.");
+    }
+
+    if (product.status !== "active") {
+      throw new Error(`${product.name} is not currently available.`);
+    }
+
+    if (product.inventory_count < item.quantity) {
+      throw new Error(`Only ${product.inventory_count} of ${product.name} remain in stock.`);
+    }
+
+    return {
+      product,
+      quantity: item.quantity,
+      imageUrl: imagesByProductId.get(item.productId) ?? null,
+    };
+  });
+}
+
+function createOrderNumber() {
+  const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const suffix = crypto.randomBytes(2).toString("hex").toUpperCase();
+  return `FAGT-${stamp}-${suffix}`;
+}
+
+function resolveFrontendUrl(request) {
+  const origin = request.headers.origin;
+  if (typeof origin === "string" && allowedOrigins.has(origin)) {
+    return origin;
+  }
+
+  return FRONTEND_URL;
+}
+
+async function insertPendingOrder({
+  orderNumber,
+  sessionId,
+  userId,
+  email,
+  subtotalCents,
+  currency,
+  items,
+}) {
+  const { data: order, error: orderError } = await supabase
+    .from("orders")
+    .insert({
+      order_number: orderNumber,
+      user_id: userId,
+      email,
+      status: "pending",
+      currency,
+      subtotal_cents: subtotalCents,
+      shipping_cents: 0,
+      tax_cents: 0,
+      total_cents: subtotalCents,
+      stripe_checkout_session_id: sessionId,
+    })
+    .select("id")
+    .single();
+
+  if (orderError || !order) {
+    throw new Error(orderError?.message ?? "Unable to save pending order.");
+  }
+
+  const { error: itemsError } = await supabase.from("order_items").insert(
+    items.map((item) => ({
+      order_id: order.id,
+      product_id: item.productId,
+      product_name: item.productName,
+      product_slug: item.productSlug,
+      unit_price_cents: item.unitPriceCents,
+      quantity: item.quantity,
+      line_total_cents: item.lineTotalCents,
+    })),
+  );
+
+  if (itemsError) {
+    throw new Error(itemsError.message);
+  }
+}
+
+async function finalizeOrder(session) {
+  const shippingCents = session.total_details?.amount_shipping ?? 0;
+  const taxCents = session.total_details?.amount_tax ?? 0;
+  const subtotalCents = session.amount_subtotal ?? 0;
+  const totalCents = session.amount_total ?? subtotalCents + shippingCents + taxCents;
+
+  const { error } = await supabase
+    .from("orders")
+    .update({
+      email: session.customer_details?.email ?? session.customer_email ?? "guest@example.com",
+      status: "paid",
+      subtotal_cents: subtotalCents,
+      shipping_cents: shippingCents,
+      tax_cents: taxCents,
+      total_cents: totalCents,
+      stripe_payment_intent_id:
+        typeof session.payment_intent === "string" ? session.payment_intent : null,
+      customer_name: session.customer_details?.name ?? null,
+      shipping_method: session.shipping_cost?.shipping_rate ?? null,
+      shipping_address: session.shipping_details?.address ?? null,
+    })
+    .eq("stripe_checkout_session_id", session.id);
+
+  if (error) {
+    throw new Error(error.message);
+  }
+}

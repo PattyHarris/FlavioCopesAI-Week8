@@ -112,3 +112,38 @@ where slug in (
 ## Setting up the Supabase Database
 
 I ran the queries for Supabase. But to setup the admin account, I needed to run 007, sign-in as my admin email account to receive a magic link (which later will be changed to using OTP's), and then run 008.
+
+## Email Setup
+
+As a reminder, when using OTP's, you need to setup the Supabase magic links, and replace the confirmation token plug with their token plug into the HTML for the template.
+
+
+## Stripe Setup
+
+I added a small backend at server/index.mjs that:
+
+- creates Stripe Checkout Sessions at POST /api/checkout/session
+saves a pending order in Supabase before redirect
+- handles checkout.session.completed at POST /api/stripe/webhook
+updates the matching order to paid
+- exposes GET /api/checkout/session/:sessionId so the success page can show order details
+
+On the frontend, src/pages/CheckoutPage.tsx now starts real checkout, src/pages/CheckoutSuccessPage.tsx reads the created order back, and src/lib/api.ts plus src/vite-env.d.ts handle the API base URL. I also updated render.yaml, package.json, and README.md so Render can run both the static frontend and the Stripe API service.
+
+What you need to do next:
+
+1. In Stripe, create test keys and add to the API service:
+      - STRIPE_SECRET_KEY
+      - STRIPE_WEBHOOK_SECRET
+
+2. In Render, deploy the new API service from the updated blueprint.
+3. Set frontend env:
+      - VITE_API_BASE_URL=https://YOUR-API-SERVICE.onrender.com
+4. Set API env:
+      - FRONTEND_URL=https://for-a-good-time-frontend.onrender.com
+      - ALLOWED_ORIGINS=http://localhost:5173,https://for-a-good-time-frontend.onrender.com
+      - SUPABASE_URL
+      - SUPABASE_SERVICE_ROLE_KEY
+5. In Stripe, create a webhook endpoint pointing to:
+      - https://YOUR-API-SERVICE.onrender.com/api/stripe/webhook
+      - subscribe to checkout.session.completed
