@@ -8,8 +8,7 @@ export function AllProductsPage({ products }: { products: Product[] }) {
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Catalog</p>
         <h1 className="mt-3 text-5xl font-headline italic text-on-surface">All products</h1>
         <p className="mt-4 text-lg leading-8 text-on-surface-variant">
-          This page replaces the hardcoded Stitch catalog with the actual products in your
-          Supabase database.
+          A full view of the current collection, gathered in one place for browsing at your own pace.
         </p>
       </div>
       <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">

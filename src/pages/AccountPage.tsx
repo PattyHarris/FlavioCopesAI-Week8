@@ -16,7 +16,7 @@ export function AccountPage() {
   const handleRequestOtp = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!supabase) {
-      setMessage("Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable Supabase auth.");
+      setMessage("Sign-in is temporarily unavailable.");
       return;
     }
 
@@ -34,14 +34,14 @@ export function AccountPage() {
     }
 
     setOtpRequested(true);
-    setMessage("Code sent. Check your email and enter the code here.");
+    setMessage("Your sign-in code is on its way. Enter it below to continue.");
     setSubmitting(false);
   };
 
   const handleVerifyOtp = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!supabase) {
-      setMessage("Add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to enable Supabase auth.");
+      setMessage("Sign-in is temporarily unavailable.");
       return;
     }
 
@@ -60,7 +60,7 @@ export function AccountPage() {
       return;
     }
 
-    setMessage("Signed in successfully.");
+    setMessage("You’re signed in.");
     setOtpCode("");
     setSubmitting(false);
   };
@@ -71,7 +71,7 @@ export function AccountPage() {
     }
 
     const { error: signOutError } = await supabase.auth.signOut();
-    setMessage(signOutError ? signOutError.message : "Signed out.");
+    setMessage(signOutError ? signOutError.message : "You’ve been signed out.");
   };
 
   return (
@@ -79,17 +79,16 @@ export function AccountPage() {
       <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
         <section className="rounded-[2rem] bg-surface p-8 shadow-[0_18px_50px_rgba(37,26,1,0.05)]">
           <p className="text-xs uppercase tracking-[0.35em] text-secondary">Account</p>
-          <h1 className="mt-3 text-5xl font-headline italic text-on-surface">Email OTP login</h1>
+          <h1 className="mt-3 text-5xl font-headline italic text-on-surface">Welcome back</h1>
           <p className="mt-6 text-lg leading-8 text-on-surface-variant">
-            Sign in with a one-time code sent to your email. This stays in the same browser tab and
-            avoids the cross-browser link-open issue from redirect-based magic links.
+            Enter your email and we’ll send a one-time code so you can step back into your account.
           </p>
           <form className="mt-8 space-y-4" onSubmit={(event) => void handleRequestOtp(event)}>
             <input
               type="email"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="you@example.com"
+              placeholder="Email address"
               className="w-full rounded-full border border-outline-variant/30 bg-surface-container-low px-5 py-4"
             />
             <button
@@ -108,7 +107,7 @@ export function AccountPage() {
                 autoComplete="one-time-code"
                 value={otpCode}
                 onChange={(event) => setOtpCode(event.target.value)}
-                placeholder="Enter the code from your email"
+                placeholder="Enter your code"
                 className="w-full rounded-full border border-outline-variant/30 bg-surface-container-low px-5 py-4"
               />
               <button
@@ -135,10 +134,10 @@ export function AccountPage() {
         <section className="rounded-[2rem] bg-surface-container-low p-8">
           <h2 className="text-3xl font-headline italic text-on-surface">Order history</h2>
           {sessionLoading || accountLoading ? (
-            <p className="mt-4 text-sm leading-7 text-on-surface-variant">Loading account data...</p>
+            <p className="mt-4 text-sm leading-7 text-on-surface-variant">Gathering your account details...</p>
           ) : !user ? (
             <p className="mt-4 text-sm leading-7 text-on-surface-variant">
-              Sign in with a magic link to view your account profile and any saved orders.
+              Sign in to view your details, track your purchases, and revisit past orders.
             </p>
           ) : error ? (
             <p className="mt-4 text-sm leading-7 text-red-700">{error}</p>
@@ -146,12 +145,11 @@ export function AccountPage() {
             <>
               <div className="mt-4 rounded-[1.5rem] bg-surface p-5 text-sm leading-7 text-on-surface-variant">
                 Signed in as <span className="font-semibold text-on-surface">{profile?.email ?? user.email}</span>
-                {profile?.isAdmin ? " with admin access." : "."}
+                {profile?.isAdmin ? "." : "."}
               </div>
               {orders.length === 0 ? (
                 <p className="mt-6 text-sm leading-7 text-on-surface-variant">
-                  No orders yet. Once Stripe checkout and the order webhook are wired, completed
-                  purchases will appear here automatically.
+                  You haven’t placed an order yet. When you do, your purchases will appear here for easy reference.
                 </p>
               ) : (
                 <div className="mt-6 space-y-4">

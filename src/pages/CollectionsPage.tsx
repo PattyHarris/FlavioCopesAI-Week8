@@ -12,10 +12,10 @@ export function CollectionsPage({
     <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="mb-10 max-w-2xl">
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Collections</p>
-        <h1 className="mt-3 text-5xl font-headline italic text-on-surface">Browse by collection</h1>
+        <h1 className="mt-3 text-5xl font-headline italic text-on-surface">The Art of Patient Observation</h1>
         <p className="mt-4 text-lg leading-8 text-on-surface-variant">
-          Each collection is powered by your live Supabase catalog, making it easy to change
-          product mix and hero imagery without rewriting the page.
+          Our curated retro analog timepieces. Crafted for those who appreciate the tactile rhythm
+          of seconds passing in a quiet room.
         </p>
       </div>
       <div className="space-y-8">

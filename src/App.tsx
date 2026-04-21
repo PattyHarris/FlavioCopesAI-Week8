@@ -19,7 +19,7 @@ function LoadingState() {
   return (
     <main className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
       <p className="text-xs uppercase tracking-[0.35em] text-secondary">Loading</p>
-      <h1 className="mt-3 text-4xl font-headline italic text-on-surface">Pulling products from Supabase</h1>
+      <h1 className="mt-3 text-4xl font-headline italic text-on-surface">Preparing the collection</h1>
     </main>
   );
 }
@@ -28,10 +28,10 @@ function ErrorState({ message }: { message: string }) {
   return (
     <main className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:px-8">
       <p className="text-xs uppercase tracking-[0.35em] text-secondary">Configuration</p>
-      <h1 className="mt-3 text-4xl font-headline italic text-on-surface">Storefront data is not ready yet</h1>
-      <p className="mt-6 text-lg leading-8 text-on-surface-variant">{message}</p>
+      <h1 className="mt-3 text-4xl font-headline italic text-on-surface">The collection is temporarily unavailable</h1>
+      <p className="mt-6 text-lg leading-8 text-on-surface-variant">Please check back in a moment.</p>
       <div className="mt-8 rounded-[1.5rem] bg-surface-container-low p-6 text-left text-sm leading-7 text-on-surface-variant">
-        Add these client-safe vars to your `.env` and restart Vite:
+        Setup note:
         <pre className="mt-4 overflow-x-auto rounded-xl bg-surface px-4 py-4 text-xs text-on-surface">
 {`VITE_SUPABASE_URL=...
 VITE_SUPABASE_ANON_KEY=...`}

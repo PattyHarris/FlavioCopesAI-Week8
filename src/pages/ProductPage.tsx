@@ -48,7 +48,7 @@ export function ProductPage({ products }: { products: Product[] }) {
         <h1 className="mt-3 text-5xl font-headline italic text-on-surface">{product.name}</h1>
         <p className="mt-4 text-2xl font-semibold text-primary">{formatCurrency(product.priceCents, product.currency)}</p>
         <p className="mt-6 text-lg leading-8 text-on-surface-variant">
-          {product.description ?? product.shortDescription ?? "A premium object from your Supabase catalog."}
+          {product.description ?? product.shortDescription ?? "A thoughtfully made piece designed to bring warmth and presence into the room."}
         </p>
 
         <dl className="mt-8 grid gap-4 rounded-[2rem] bg-surface-container-low p-6 sm:grid-cols-2">

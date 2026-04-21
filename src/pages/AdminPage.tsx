@@ -20,19 +20,18 @@ export function AdminPage() {
         <p className="text-xs uppercase tracking-[0.35em] text-secondary">Admin</p>
         <h1 className="mt-3 text-5xl font-headline italic text-on-surface">Curator portal</h1>
         {sessionLoading || profileLoading ? (
-          <p className="mt-6 max-w-3xl text-lg leading-8 text-on-surface-variant">Checking your session...</p>
+          <p className="mt-6 max-w-3xl text-lg leading-8 text-on-surface-variant">Opening your workspace...</p>
         ) : !user ? (
           <p className="mt-6 max-w-3xl text-lg leading-8 text-on-surface-variant">
-            Sign in through the account page first. Then run `008_make_admin.sql` once to give your
-            profile admin access in Supabase.
+            Sign in through the account page first to open the curator workspace.
           </p>
         ) : !isAdmin ? (
           <div className="mt-6 max-w-3xl space-y-4 text-lg leading-8 text-on-surface-variant">
             <p>
-              Signed in as {user.email}, but this profile is not marked as admin in Supabase yet.
+              Signed in as {user.email}, but this account has not been given curator access yet.
             </p>
             <div className="rounded-[1.5rem] bg-surface-container-low p-5 text-sm leading-7 text-on-surface-variant">
-              Run [008_make_admin.sql](/Users/pattyharris/Documents/FlavioCopesBootcamp/AIBootcamp/Week8/supabase/008_make_admin.sql) in Supabase and replace the email with your login address.
+              Once curator access is granted, this area will open to product and order management.
             </div>
           </div>
         ) : error ? (
@@ -62,7 +61,7 @@ export function AdminPage() {
                 </div>
                 <div className="mt-5 space-y-3">
                   {orders.length === 0 ? (
-                    <p className="text-sm text-on-surface-variant">No orders yet. Once Stripe is wired, revenue will start to populate here.</p>
+                    <p className="text-sm text-on-surface-variant">No orders have been recorded yet.</p>
                   ) : (
                     orders.map((order) => (
                       <article key={order.id} className="rounded-[1.25rem] bg-surface p-4">
