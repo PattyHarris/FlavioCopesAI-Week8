@@ -1,0 +1,26 @@
+[
+  {
+    "source": "mantel/image_1776546362622.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-01.png",
+    "altText": "Walnut mantel clock in warm window light",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "mantel/image_1776547688614_0.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-02.png",
+    "altText": "Close-up detail of the solstice mantel clock face",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "wall/image_1776556317107_0.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-01.png",
+    "altText": "Large wall clock anchoring a warm neutral room",
+    "isPrimary": true,
+    "position": 0
+  }
+]

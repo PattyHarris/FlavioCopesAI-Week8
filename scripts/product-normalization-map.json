@@ -1,0 +1,94 @@
+{
+  "Beige-wood-wall": {
+    "slug": "sand-dial-wall-clock",
+    "name": "The Sand Dial"
+  },
+  "Dark-silver-frame-off-white-face-watch": {
+    "slug": "eclipse-silver-watch",
+    "name": "The Eclipse Silver"
+  },
+  "Dark-wood-medium-frame-wall": {
+    "slug": "ember-frame-wall-clock",
+    "name": "The Ember Frame"
+  },
+  "Gold-frame-watch": {
+    "slug": "aurelia-watch",
+    "name": "The Aurelia"
+  },
+  "Ivory-gold-base-desk": {
+    "slug": "ivory-arc-desk-clock",
+    "name": "The Ivory Arc"
+  },
+  "Ivory-silver-base-desk": {
+    "slug": "ivory-column-desk-clock",
+    "name": "The Ivory Column"
+  },
+  "Ivory-small-mantel": {
+    "slug": "porcelain-petite-mantel-clock",
+    "name": "The Porcelain Petite"
+  },
+  "Ivory-twin-bells-desk": {
+    "slug": "twin-bell-ivory-desk-clock",
+    "name": "The Twin Bell Ivory"
+  },
+  "Light-wood-white-face-wall": {
+    "slug": "birch-halo-wall-clock",
+    "name": "The Birch Halo"
+  },
+  "Medium-wood-off-white-face-wall": {
+    "slug": "cedar-halo-wall-clock",
+    "name": "The Cedar Halo"
+  },
+  "Medium-wood-thin-frame-wall": {
+    "slug": "reedline-wall-clock",
+    "name": "The Reedline"
+  },
+  "Medium-wood-wall": {
+    "slug": "willow-round-wall-clock",
+    "name": "The Willow Round"
+  },
+  "Silver-frame-ivory-face-watch": {
+    "slug": "ivory-dial-watch",
+    "name": "The Ivory Dial"
+  },
+  "Silver-frame-off-white-face-watch": {
+    "slug": "moon-dial-watch",
+    "name": "The Moon Dial"
+  },
+  "Silver-round-desk": {
+    "slug": "argent-round-desk-clock",
+    "name": "The Argent Round"
+  },
+  "Silver-walnut-base-desk": {
+    "slug": "walnut-base-desk-clock",
+    "name": "The Walnut Base"
+  },
+  "Walnut-slightly-curved-base-ivory-face-mantel": {
+    "slug": "ivory-arch-mantel-clock",
+    "name": "The Ivory Arch"
+  },
+  "Walnut-very-curved-base-mantel": {
+    "slug": "crescent-walnut-mantel-clock",
+    "name": "The Crescent Walnut"
+  },
+  "dark-walnut-slightly-curved-base-mantel": {
+    "slug": "dusk-arch-mantel-clock",
+    "name": "The Dusk Arch"
+  },
+  "dark-walnut-straight-sides-mantel": {
+    "slug": "obsidian-walnut-mantel-clock",
+    "name": "The Obsidian Walnut"
+  },
+  "walnut-slightly-curved-base-mantel": {
+    "slug": "heritage-arch-mantel-clock",
+    "name": "The Heritage Arch"
+  },
+  "walnut-straight-sides-ivory-face- mantel": {
+    "slug": "ivory-face-mantel-clock",
+    "name": "The Ivory Face"
+  },
+  "walnut-straight-sides-mantel": {
+    "slug": "straight-edge-mantel-clock",
+    "name": "The Straight Edge"
+  }
+}

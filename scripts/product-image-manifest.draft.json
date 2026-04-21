@@ -1,0 +1,210 @@
+[
+  {
+    "source": "mantel/image_1776546362622.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-01.png",
+    "altText": "Solstice Mantel clock in warm natural window light",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "mantel/image_1776547688614_0.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-02.png",
+    "altText": "Front view of the Solstice Mantel clock with walnut case",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "mantel/image_1776547688617_1.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-03.png",
+    "altText": "Angled detail of the Solstice Mantel clock face",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "mantel/image_1776547688619_2.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-04.png",
+    "altText": "Close-up of brass hardware on the Solstice Mantel clock",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "mantel/image_1776547688620_3.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-05.png",
+    "altText": "Styled interior scene featuring the Solstice Mantel clock",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "mantel/image_1776547688621_4.png",
+    "productSlug": "solstice-mantel",
+    "target": "products/mantel/solstice-mantel-06.png",
+    "altText": "Secondary lifestyle image of the Solstice Mantel clock",
+    "isPrimary": false,
+    "position": 5
+  },
+  {
+    "source": "mantel/image_1776555957697_0.png",
+    "productSlug": "morning-commute",
+    "target": "products/mantel/morning-commute-01.png",
+    "altText": "The Morning Commute mantel clock styled on a stone surface",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "mantel/image_1776555957702_1.png",
+    "productSlug": "morning-commute",
+    "target": "products/mantel/morning-commute-02.png",
+    "altText": "Front view of The Morning Commute mantel clock",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "mantel/image_1776555957704_2.png",
+    "productSlug": "morning-commute",
+    "target": "products/mantel/morning-commute-03.png",
+    "altText": "Close-up detail of The Morning Commute clock dial",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "mantel/image_1776555957706_3.png",
+    "productSlug": "morning-commute",
+    "target": "products/mantel/morning-commute-04.png",
+    "altText": "Angled product photo of The Morning Commute clock",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "mantel/image_1776555957709_4.png",
+    "productSlug": "morning-commute",
+    "target": "products/mantel/morning-commute-05.png",
+    "altText": "Lifestyle image of The Morning Commute clock in a warm room",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "wall/image_1776556317107_0.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-01.png",
+    "altText": "The Grand Observance wall clock in a softly lit interior",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "wall/image_1776556317110_1.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-02.png",
+    "altText": "Front-facing product view of The Grand Observance wall clock",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "wall/image_1776556317111_2.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-03.png",
+    "altText": "Close-up of the face and hands of The Grand Observance wall clock",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "wall/image_1776556317113_3.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-04.png",
+    "altText": "Angled lifestyle image of The Grand Observance wall clock",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "wall/image_1776556317114_4.png",
+    "productSlug": "grand-observance",
+    "target": "products/wall/grand-observance-05.png",
+    "altText": "Secondary styled scene with The Grand Observance wall clock",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "desk/image_1776606346142_0.png",
+    "productSlug": "heirloom-desk",
+    "target": "products/desk/heirloom-desk-01.png",
+    "altText": "The Heirloom Desk clock on a writing table",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "desk/image_1776606346146_1.png",
+    "productSlug": "heirloom-desk",
+    "target": "products/desk/heirloom-desk-02.png",
+    "altText": "Front view of The Heirloom Desk clock",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "desk/image_1776606346147_2.png",
+    "productSlug": "heirloom-desk",
+    "target": "products/desk/heirloom-desk-03.png",
+    "altText": "Close-up of The Heirloom Desk clock face and casing",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "desk/image_1776606346148_3.png",
+    "productSlug": "heirloom-desk",
+    "target": "products/desk/heirloom-desk-04.png",
+    "altText": "Angled product photo of The Heirloom Desk clock",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "desk/image_1776606346149_4.png",
+    "productSlug": "heirloom-desk",
+    "target": "products/desk/heirloom-desk-05.png",
+    "altText": "Styled lifestyle image of The Heirloom Desk clock",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "watch/image_1776565122021_0.png",
+    "productSlug": "lunar-phase-chrono",
+    "target": "products/watch/lunar-phase-chrono-01.png",
+    "altText": "Lunar Phase Chrono watch hero image",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "watch/image_1776565122024_1.png",
+    "productSlug": "lunar-phase-chrono",
+    "target": "products/watch/lunar-phase-chrono-02.png",
+    "altText": "Front view of the Lunar Phase Chrono watch",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "watch/image_1776565122026_2.png",
+    "productSlug": "lunar-phase-chrono",
+    "target": "products/watch/lunar-phase-chrono-03.png",
+    "altText": "Close-up of the Lunar Phase Chrono watch face",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "watch/image_1776565122027_3.png",
+    "productSlug": "lunar-phase-chrono",
+    "target": "products/watch/lunar-phase-chrono-04.png",
+    "altText": "Angled product photo of the Lunar Phase Chrono watch",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "watch/image_1776565122028_4.png",
+    "productSlug": "lunar-phase-chrono",
+    "target": "products/watch/lunar-phase-chrono-05.png",
+    "altText": "Lifestyle image of the Lunar Phase Chrono watch",
+    "isPrimary": false,
+    "position": 4
+  }
+]

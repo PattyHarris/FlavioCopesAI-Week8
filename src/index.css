@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0");
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  color-scheme: light;
+  --background: #fff8f2;
+  --on-background: #251a01;
+  --surface: #fffdf9;
+  --on-surface: #2e2418;
+  --on-surface-variant: #665c51;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f7efe7;
+  --surface-container-high: #efe5db;
+  --surface-container-highest: #e7dccf;
+  --primary: #7f5b31;
+  --on-primary: #fffaf3;
+  --primary-container: #9a7343;
+  --on-primary-container: #fff9f2;
+  --primary-fixed: #ead6bf;
+  --on-primary-fixed: #2f1b05;
+  --secondary: #7a6f5f;
+  --secondary-container: #ddd0be;
+  --on-secondary-container: #2c241a;
+  --tertiary-container: #d7dacc;
+  --on-tertiary-container: #1e2718;
+  --outline: #8f7d6d;
+  --outline-variant: #cab8a7;
+  --font-body: "Manrope", sans-serif;
+  --font-headline: "Newsreader", serif;
+  --font-label: "Manrope", sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  --color-secondary: var(--secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --font-body: var(--font-body);
+  --font-headline: var(--font-headline);
+  --font-label: var(--font-label);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--background);
+  color: var(--on-background);
+  font-family: var(--font-body);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.material-symbols-outlined {
+  font-family: "Material Symbols Outlined";
+  font-style: normal;
+  font-weight: normal;
+  display: inline-block;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+.headline-lg {
+  letter-spacing: -0.04em;
+}
+
+.nav-link {
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.nav-link:hover,
+.nav-link--active {
+  color: var(--on-surface);
+}
+
+.footer-link {
+  display: block;
+  width: fit-content;
+  font-size: 0.95rem;
+  color: var(--on-surface-variant);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.footer-link:hover {
+  color: var(--on-surface);
+}
+
+.cart-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(37, 26, 1, 0.24);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.cart-drawer-backdrop--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 70;
+  height: 100vh;
+  width: min(100vw, 29rem);
+  background: var(--surface);
+  box-shadow: -20px 0 60px rgba(37, 26, 1, 0.12);
+  transform: translateX(100%);
+  transition: transform 240ms ease;
+}
+
+.cart-drawer--open {
+  transform: translateX(0);
+}
+
+@media (max-width: 767px) {
+  .cart-drawer {
+    width: 100vw;
+  }
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "source": "mantel/image_1776547688614_0.png",
+    "productSlug": "walnut-straight-sides-mantel",
+    "target": "products/mantel/walnut-straight-sides-mantel-01.png",
+    "altText": "Walnut mantel clock",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "mantel/image_1776555957704_1.png",
+    "productSlug": "walnut-straight-sides-ivory-face- mantel",
+    "target": "products/mantel/walnut-straight-sides-ivory-face-mantel-02.png",
+    "altText": "Walnut mantel clock with ivory face",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "mantel/image_1776547688619_2.png",
+    "productSlug": "dark-walnut-straight-sides-mantel",
+    "target": "products/mantel/dark-walnut-straight-sides-mantel-03.png",
+    "altText": "Dark walnut mantel clock",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "mantel/image_1776547688620_3.png",
+    "productSlug": "walnut-slightly-curved-base-mantel",
+    "target": "products/mantel/walnut-slightly-curved-base-mantel-04.png",
+    "altText": "Walnut mantel clock with slightly curved base",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "mantel/image_1776547688621_4.png",
+    "productSlug": "dark-walnut-slightly-curved-base-mantel",
+    "target": "products/mantel/dark-walnut-slightly-curved-base-mantel-05.png",
+    "altText": "Dark walnut mantel clock with slightly curved base",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "mantel/image_1776555957697_5.png",
+    "productSlug": "Walnut-very-curved-base-mantel",
+    "target": "products/mantel/Walnut-very-curved-base-mantel-06.png",
+    "altText": "Walnut mantel clock with very curved base",
+    "isPrimary": false,
+    "position": 5
+  },
+  {
+    "source": "mantel/image_1776555957706_6.png",
+    "productSlug": "Walnut-slightly-curved-base-ivory-face-mantel",
+    "target": "products/mantel/Walnut-slightly-curved-base-ivory-face-mantel-07.png",
+    "altText": "Walnut mantel clock with slightly curved base with ivory face",
+    "isPrimary": false,
+    "position": 6
+  },
+  {
+    "source": "mantel/image_1776555957709_7.png",
+    "productSlug": "Ivory-small-mantel",
+    "target": "products/mantel/Ivory-small-mantel-08.png",
+    "altText": "Small ivory mantel clock",
+    "isPrimary": false,
+    "position": 7
+  },
+  {
+    "source": "desk/image_1776606346142_0.png",
+    "productSlug": "Ivory-twin-bells-desk",
+    "target": "products/desk/Ivory-twin-bells-desk-01.png",
+    "altText": "Small ivory desk clock with twin bells",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "desk/image_1776606346146_1.png",
+    "productSlug": "Silver-walnut-base-desk",
+    "target": "products/desk/Silver-walnut-base-desk-02.png",
+    "altText": "Small silver desk clock with a walnut base",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "desk/image_1776606346149_2.png",
+    "productSlug": "Silver-round-desk",
+    "target": "products/desk/Silver-round-desk-03.png",
+    "altText": "Small round silver desk clock",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "desk/image_1776606346147_3.png",
+    "productSlug": "Ivory-silver-base-desk",
+    "target": "products/desk/Ivory-silver-base-04.png",
+    "altText": "Ivory desk clock with a silver base",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "desk/image_1776606346148_4.png",
+    "productSlug": "Ivory-gold-base-desk",
+    "target": "products/desk/Ivory-gold-base-05.png",
+    "altText": "Ivory desk clock with a gold base",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "wall/image_1776556317107_0.png",
+    "productSlug": "Light-wood-white-face-wall",
+    "target": "products/wall/Light-wood-white-face-01.png",
+    "altText": "Wall clock with light wood frame and white face",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "wall/image_1776556317111_1.png",
+    "productSlug": "Dark-wood-medium-frame-wall",
+    "target": "products/wall/Dark-wood-medium-frame-02.png",
+    "altText": "Wall clock with dark medium frame",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "wall/image_1776719100539_2.png",
+    "productSlug": "Medium-wood-wall",
+    "target": "products/wall/Medium-wood-03.png",
+    "altText": "Wall clock with medium wood frame",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "wall/image_1776556317113_3.png",
+    "productSlug": "Medium-wood-thin-frame-wall",
+    "target": "products/wall/Medium-wood-thin-frame-04.png",
+    "altText": "Wall clock with thin medium wood frame",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "wall/image_1776719100545_4.png",
+    "productSlug": "Beige-wood-wall",
+    "target": "products/wall/Beige-wood-05.png",
+    "altText": "Wall clock with beige wood frame",
+    "isPrimary": false,
+    "position": 4
+  },
+  {
+    "source": "wall/image_1776719100541_5.png",
+    "productSlug": "Medium-wood-off-white-face-wall",
+    "target": "products/wall/Medium-wood-off-white-face-06.png",
+    "altText": "Wall clock with medium wood frame and off-white face",
+    "isPrimary": false,
+    "position": 5
+  },
+  {
+    "source": "watch/image_1776565122021_0.png",
+    "productSlug": "Silver-frame-ivory-face-watch",
+    "target": "products/watch/Silver-frame-ivory-face-01.png",
+    "altText": "Wrist watch with silver frame and ivory face",
+    "isPrimary": true,
+    "position": 0
+  },
+  {
+    "source": "watch/image_1776565122024_1.png",
+    "productSlug": "Silver-frame-ivory-face-watch",
+    "target": "products/watch/Silver-frame-ivory-face-02.png",
+    "altText": "Wrist watch with silver frame and ivory face",
+    "isPrimary": false,
+    "position": 1
+  },
+  {
+    "source": "watch/image_1776565122026_2.png",
+    "productSlug": "Dark-silver-frame-off-white-face-watch",
+    "target": "products/watch/Silver-frame-off-white-face-03.png",
+    "altText": "Wrist watch with dark silver frame and off white face",
+    "isPrimary": false,
+    "position": 2
+  },
+  {
+    "source": "watch/image_1776565122027_3.png",
+    "productSlug": "Silver-frame-off-white-face-watch",
+    "target": "products/watch/Silver-frame-off-white-face-04.png",
+    "altText": "Wrist watch with silver frame and off white face",
+    "isPrimary": false,
+    "position": 3
+  },
+  {
+    "source": "watch/image_1776565122028_4.png",
+    "productSlug": "Gold-frame-watch",
+    "target": "products/watch/Gold-frame-05.png",
+    "altText": "Wrist watch with gold frame",
+    "isPrimary": false,
+    "position": 4
+  }
+]
