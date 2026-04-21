@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: for-a-good-time-frontend
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    pullRequestPreviewsEnabled: true
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_ADMIN_EMAIL
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
