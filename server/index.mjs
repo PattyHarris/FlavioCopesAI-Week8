@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import express from "express";
 import cors from "cors";
 import Stripe from "stripe";
+import { Resend } from "resend";
 import { createClient } from "@supabase/supabase-js";
 
 const {
@@ -12,6 +13,9 @@ const {
   SUPABASE_SERVICE_ROLE_KEY,
   FRONTEND_URL,
   ALLOWED_ORIGINS,
+  RESEND_API_KEY,
+  RESEND_FROM_EMAIL,
+  RESEND_REPLY_TO,
   PORT = "8787",
 } = process.env;
 
@@ -29,6 +33,7 @@ for (const [key, value] of Object.entries(requiredEnv)) {
 }
 
 const stripe = new Stripe(STRIPE_SECRET_KEY);
+const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, {
   auth: {
     autoRefreshToken: false,
@@ -393,11 +398,13 @@ async function finalizeOrder(session) {
   const taxCents = session.total_details?.amount_tax ?? 0;
   const subtotalCents = session.amount_subtotal ?? 0;
   const totalCents = session.amount_total ?? subtotalCents + shippingCents + taxCents;
+  const customerEmail =
+    session.customer_details?.email ?? session.customer_email ?? "guest@example.com";
 
-  const { error } = await supabase
+  const { data: order, error } = await supabase
     .from("orders")
     .update({
-      email: session.customer_details?.email ?? session.customer_email ?? "guest@example.com",
+      email: customerEmail,
       status: "paid",
       subtotal_cents: subtotalCents,
       shipping_cents: shippingCents,
@@ -409,9 +416,165 @@ async function finalizeOrder(session) {
       shipping_method: session.shipping_cost?.shipping_rate ?? null,
       shipping_address: session.shipping_details?.address ?? null,
     })
+    .select(
+      "id, order_number, email, status, currency, subtotal_cents, shipping_cents, tax_cents, total_cents, customer_name, confirmation_email_sent_at, confirmation_email_id, created_at",
+    )
     .eq("stripe_checkout_session_id", session.id);
+
+  if (error || !order || order.length === 0) {
+    throw new Error(error?.message ?? "Unable to find the completed order.");
+  }
+
+  const savedOrder = order[0];
+
+  if (!savedOrder.confirmation_email_sent_at) {
+    await sendOrderConfirmationEmail(savedOrder);
+  }
+}
+
+async function sendOrderConfirmationEmail(order) {
+  if (!resend || !RESEND_FROM_EMAIL) {
+    return;
+  }
+
+  const { data: items, error: itemsError } = await supabase
+    .from("order_items")
+    .select("product_name, quantity, line_total_cents")
+    .eq("order_id", order.id)
+    .order("created_at", { ascending: true });
+
+  if (itemsError) {
+    throw new Error(itemsError.message);
+  }
+
+  const html = renderOrderConfirmationEmail(order, items ?? []);
+  const text = renderOrderConfirmationText(order, items ?? []);
+
+  const { data, error } = await resend.emails.send({
+    from: RESEND_FROM_EMAIL,
+    to: order.email,
+    subject: `Your order ${order.order_number} is confirmed`,
+    html,
+    text,
+    ...(RESEND_REPLY_TO ? { replyTo: RESEND_REPLY_TO } : {}),
+    headers: {
+      "Idempotency-Key": `order-confirmation-${order.id}`,
+    },
+  });
 
   if (error) {
     throw new Error(error.message);
   }
+
+  const { error: updateError } = await supabase
+    .from("orders")
+    .update({
+      confirmation_email_sent_at: new Date().toISOString(),
+      confirmation_email_id: data?.id ?? null,
+    })
+    .eq("id", order.id);
+
+  if (updateError) {
+    throw new Error(updateError.message);
+  }
+}
+
+function renderOrderConfirmationEmail(order, items) {
+  const itemRows = items
+    .map(
+      (item) => `
+        <tr>
+          <td style="padding: 12px 0; color: #3c3c3b;">${escapeHtml(item.product_name)} x ${item.quantity}</td>
+          <td style="padding: 12px 0; text-align: right; color: #3c3c3b;">${formatCurrency(item.line_total_cents, order.currency)}</td>
+        </tr>
+      `,
+    )
+    .join("");
+
+  return `
+    <table width="100%" border="0" cellspacing="0" cellpadding="0" style="background:#f6f2ea; padding: 32px 0;">
+      <tr>
+        <td align="center">
+          <table width="620" border="0" cellspacing="0" cellpadding="0" style="background:#ffffff; border:1px solid #e8e2d6; border-radius:16px; overflow:hidden;">
+            <tr>
+              <td height="8" style="background:#556b2f;"></td>
+            </tr>
+            <tr>
+              <td style="padding: 44px 40px; color:#3c3c3b;">
+                <p style="margin:0; font-size:12px; letter-spacing:0.28em; text-transform:uppercase; color:#8b7a58;">For a Good Time</p>
+                <h1 style="margin:18px 0 14px; font-size:30px; font-weight:500; color:#556b2f;">Your order is confirmed.</h1>
+                <p style="margin:0 0 28px; font-size:16px; line-height:1.6; color:#6b665d;">
+                  Thank you for choosing a piece from our collection. We’ve received your order and will keep you posted as it moves into packing and shipment.
+                </p>
+                <div style="padding:20px 24px; background:#f4f1ea; border-radius:12px; margin-bottom:28px;">
+                  <p style="margin:0 0 8px; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#8b7a58;">Order number</p>
+                  <p style="margin:0; font-size:24px; font-weight:600; color:#3c3c3b;">${escapeHtml(order.order_number)}</p>
+                </div>
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse;">
+                  ${itemRows}
+                </table>
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" style="margin-top:24px; border-top:1px solid #e8e2d6; padding-top:18px;">
+                  <tr>
+                    <td style="padding:6px 0; color:#6b665d;">Subtotal</td>
+                    <td style="padding:6px 0; text-align:right; color:#3c3c3b;">${formatCurrency(order.subtotal_cents, order.currency)}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px 0; color:#6b665d;">Shipping</td>
+                    <td style="padding:6px 0; text-align:right; color:#3c3c3b;">${formatCurrency(order.shipping_cents, order.currency)}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:6px 0; color:#6b665d;">Tax</td>
+                    <td style="padding:6px 0; text-align:right; color:#3c3c3b;">${formatCurrency(order.tax_cents, order.currency)}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 0 0; font-weight:600; color:#3c3c3b;">Total</td>
+                    <td style="padding:10px 0 0; text-align:right; font-weight:600; color:#3c3c3b;">${formatCurrency(order.total_cents, order.currency)}</td>
+                  </tr>
+                </table>
+                <p style="margin:28px 0 0; font-size:14px; line-height:1.6; color:#8b7a58;">
+                  You can revisit your account at any time to review your order history.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  `;
+}
+
+function renderOrderConfirmationText(order, items) {
+  const lines = [
+    "Your order is confirmed.",
+    "",
+    `Order number: ${order.order_number}`,
+    "",
+    ...items.map(
+      (item) =>
+        `${item.product_name} x ${item.quantity} - ${formatCurrency(item.line_total_cents, order.currency)}`,
+    ),
+    "",
+    `Subtotal: ${formatCurrency(order.subtotal_cents, order.currency)}`,
+    `Shipping: ${formatCurrency(order.shipping_cents, order.currency)}`,
+    `Tax: ${formatCurrency(order.tax_cents, order.currency)}`,
+    `Total: ${formatCurrency(order.total_cents, order.currency)}`,
+  ];
+
+  return lines.join("\n");
+}
+
+function formatCurrency(amountInCents, currency = "USD") {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+  }).format(amountInCents / 100);
+}
+
+function escapeHtml(value) {
+  return String(value)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#39;");
 }

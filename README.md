@@ -45,6 +45,9 @@ ALLOWED_ORIGINS=http://localhost:5173,https://for-a-good-time-frontend.onrender.
 STRIPE_SECRET_KEY=...
 STRIPE_WEBHOOK_SECRET=...
 STRIPE_CURRENCY=usd
+RESEND_API_KEY=...
+RESEND_FROM_EMAIL=For a Good Time <orders@yourdomain.com>
+RESEND_REPLY_TO=hello@yourdomain.com
 SUPABASE_URL=...
 SUPABASE_SERVICE_ROLE_KEY=...
 ```
@@ -106,7 +109,12 @@ That rewrite is required for React Router routes like `/products/:handle`.
    - `https://YOUR_API_SERVICE.onrender.com/api/stripe/webhook`
 5. Subscribe that webhook to `checkout.session.completed`
 6. Copy the webhook signing secret into `STRIPE_WEBHOOK_SECRET`
-7. Redeploy the API service
+7. Add your Resend values:
+   - `RESEND_API_KEY`
+   - `RESEND_FROM_EMAIL`
+   - optional `RESEND_REPLY_TO`
+8. Run `010_order_confirmation_email_tracking.sql`
+9. Redeploy the API service
 
 ### Local Development
 
