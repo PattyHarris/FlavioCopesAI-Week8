@@ -9,6 +9,14 @@
     "preview": "vite preview",
     "server:dev": "node --env-file=.env server/index.mjs",
     "server:start": "node server/index.mjs",
+    "demo:storefront": "playwright test tests/storefront-show-and-tell.spec.ts --project=chromium",
+    "demo:storefront:headed": "playwright test tests/storefront-show-and-tell.spec.ts --project=chromium --headed",
+    "demo:discord": "playwright test tests/storefront-discord.spec.ts --project=chromium",
+    "demo:discord:headed": "playwright test tests/storefront-discord.spec.ts --project=chromium --headed",
+    "export:discord:mp4": "node scripts/export-demo-media.mjs discord mp4",
+    "export:discord:gif": "node scripts/export-demo-media.mjs discord gif",
+    "export:storefront:mp4": "node scripts/export-demo-media.mjs storefront mp4",
+    "export:storefront:gif": "node scripts/export-demo-media.mjs storefront gif",
     "upload:images": "node --env-file=.env scripts/upload-product-images.mjs",
     "generate:product-sql": "node scripts/generate-product-sql.mjs"
   },
@@ -23,6 +31,7 @@
     "stripe": "^18.1.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.55.0",
     "@tailwindcss/typography": "^0.5.16",
     "@tailwindcss/vite": "^4.1.4",
     "@types/react": "^18.3.12",
